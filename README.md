@@ -2,11 +2,13 @@
 
 # Arnav Kulshreshtha
 
+[<img src="https://ekmartian.tech/badges/ekmartian.png" width="88" height="31" alt="ekmartian.tech">](https://ekmartian.tech/)
+
 **Mathematics & Computing at BITS Pilani · Software Engineering · macOS · AI · Computational Science**
 
 I study Mathematics and Computing at BITS Pilani, Goa. My work spans native macOS applications, systems programming, independent products, and open-source development. My interests include AI and machine learning, algorithms and problem solving in C++, computational science, and computational physics.
 
-[LinkedIn](https://in.linkedin.com/in/arnav-kulshreshtha) · [Phosphor](https://usephosphor.app) · [Engineering work](#selected-engineering-work) · [Technical stack](#technical-stack) · [Open-source work](#open-source) · [Development analytics](#development-analytics) · [Competitive programming](#competitive-programming)
+[Website](https://ekmartian.tech/) · [LinkedIn](https://in.linkedin.com/in/arnav-kulshreshtha) · [Phosphor](https://usephosphor.app) · [Engineering work](#selected-engineering-work) · [Technical stack](#technical-stack) · [Open-source work](#open-source) · [Development analytics](#development-analytics) · [Competitive programming](#competitive-programming)
 
 ## Selected engineering work
 
@@ -20,33 +22,29 @@ I study Mathematics and Computing at BITS Pilani, Goa. My work spans native macO
 
 **Stack** · Swift, SwiftUI, Metal, macOS
 
-### 02 · Daemos
-
-A native macOS file-organization system. Daemos monitors filesystem changes and uses local AI to help organize files on-device.
-
-![Daemos conceptual overview of filesystem monitoring, on-device processing, and file organization](assets/daemos-overview.svg)
-
-**Stack** · Swift, Objective-C++, C++, FSEvents, SQLite
-
-### 03 · Warevote
-
-A software discovery and ratings platform in development for apps, developer tools, and websites. Planned features include trusted user ratings, tools for discovering software, and community recognition for products.
-
-![Warevote product concept covering software discovery, user ratings, and community recognition](assets/warevote-concept.svg)
-
-**Stack** · TypeScript, React, Next.js, PostgreSQL · Website planned at `warevote.com`
-
-### 04 · LPython
+### 02 · LPython
 
 Compiler runtime patches address intermediate integer overflow in permutations, combinations, least common multiples, and hypotenuse calculations.
 
 **Stack** · C++, compiler runtime · [Permutations and combinations](https://github.com/lcompilers/lpython/pull/2879) · [LCM and hypotenuse](https://github.com/lcompilers/lpython/pull/2881)
 
-### 05 · MeghGen Technologies
+### 03 · MeghGen Technologies
 
 During my software engineering internship, I contributed to developer tooling, including agent skills and cross-language test generation.
 
 **Focus** · Developer automation, testing · [Shared tooling repository](https://github.com/sanskarkhatri-meghgen/skills)
+
+### 04 · TurtleBot platoon
+
+A convoy of TurtleBot3 robots in which each one follows the robot ahead using only its own 2D LiDAR, with no communication between them. A person drives the leader; every follower runs the same program, holds a set gap and tracks the leader through turns. Team project of three for the Artificial Intelligence course; I worked on the steering controller (Pure Pursuit), LiDAR tracking and the hardware setup.
+
+**Stack** · ROS 2, Python, LiDAR, Gazebo · [Repository](https://github.com/ekMartian/turtlebot_platoon) · [Write-up](https://ekmartian.tech/projects/turtlebot-platoon/)
+
+### 05 · Business Entity Resolution (Amazon ML Challenge 2026)
+
+Team PrimeTime's entry: matching 1.7 million business records across three messy, multilingual sources that share no IDs, including names written in nine Indian scripts. Runs on a laptop, with no GPU and no cloud. Team project of three.
+
+**Stack** · Python, LightGBM, SQLite, NumPy · [Repository](https://github.com/ekMartian/PrimeTime-Amazon-ML-Challenge-) · [Write-up](https://ekmartian.tech/projects/business-entity-resolution/)
 
 ## Development analytics
 
