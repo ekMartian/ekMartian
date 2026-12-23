@@ -2,7 +2,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Arnav Kulshreshtha, a.k.a. ekMartian. Mathematics and Computing at BITS Pilani, Goa." src="assets/hero-light.svg">
+  <img alt="Arnav Kulshreshtha, a.k.a. ekMartian. Mathematics and Computing at BITS Pilani, Goa." src="assets/hero-light.svg" width="100%">
 </picture>
 </p>
 
@@ -34,7 +34,7 @@ A native menu-bar app that puts the tools for your Mac's screens in one place: e
 <a href="https://usephosphor.app"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/phosphor-flashbang.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/phosphor-flashbang-light.png">
-  <img alt="Phosphor's Flashbang Protection settings" src="assets/phosphor-flashbang-light.png" width="840">
+  <img alt="Phosphor's Flashbang Protection settings" src="assets/phosphor-flashbang-light.png" width="100%">
 </picture></a>
 </p>
 
@@ -75,7 +75,7 @@ Built test-automation tooling for coding agents: agent skills, including a test-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/toolbox.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/toolbox-light.svg">
-  <img alt="Apple platforms: AppKit, SwiftUI, Metal, Sparkle, Xcode. Machine learning: PyTorch, NumPy, LightGBM. Robotics: ROS 2, Gazebo, 2D LiDAR. Web and data: Next.js, React, SQLite, PostgreSQL." src="assets/toolbox-light.svg">
+  <img alt="Apple platforms: AppKit, SwiftUI, Metal, Sparkle, Xcode. Machine learning: PyTorch, NumPy, LightGBM. Robotics: ROS 2, Gazebo, 2D LiDAR. Web and data: Next.js, React, SQLite, PostgreSQL." src="assets/toolbox-light.svg" width="100%">
 </picture>
 </p>
 
@@ -83,7 +83,7 @@ Built test-automation tooling for coding agents: agent skills, including a test-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/source.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/source-light.svg">
-  <img alt="Languages across my own projects, by share of source code." src="assets/source-light.svg">
+  <img alt="Languages across my own projects, by share of source code." src="assets/source-light.svg" width="100%">
 </picture>
 </p>
 
@@ -91,7 +91,7 @@ Built test-automation tooling for coding agents: agent skills, including a test-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/calendar.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/calendar-light.svg">
-  <img alt="GitHub activity: contributions this year, in the last 28 days, and active days in the last 26 weeks." src="assets/calendar-light.svg">
+  <img alt="GitHub activity: contributions this year, in the last 28 days, and active days in the last 26 weeks." src="assets/calendar-light.svg" width="100%">
 </picture>
 </p>
 
@@ -99,7 +99,7 @@ Built test-automation tooling for coding agents: agent skills, including a test-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/codeforces.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/codeforces-light.svg">
-  <img alt="Codeforces aMartian: current rating, peak rating, problems solved and rating history." src="assets/codeforces-light.svg">
+  <img alt="Codeforces aMartian: current rating, peak rating, problems solved and rating history." src="assets/codeforces-light.svg" width="100%">
 </picture>
 </p>
 
