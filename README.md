@@ -26,7 +26,7 @@ I study Mathematics and Computing at BITS Pilani, Goa. My work spans native macO
 
 Compiler runtime patches address intermediate integer overflow in permutations, combinations, least common multiples, and hypotenuse calculations.
 
-**Stack** · C++, compiler runtime · [Permutations and combinations](https://github.com/lcompilers/lpython/pull/2879) · [LCM and hypotenuse](https://github.com/lcompilers/lpython/pull/2881)
+**Stack** · Python, compiler runtime · [Permutations and combinations](https://github.com/lcompilers/lpython/pull/2879) · [LCM and hypotenuse](https://github.com/lcompilers/lpython/pull/2881)
 
 ### 03 · MeghGen Technologies
 
