@@ -1,8 +1,10 @@
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
   <img alt="Arnav Kulshreshtha, a.k.a. ekMartian. Mathematics and Computing at BITS Pilani, Goa." src="assets/hero-light.svg">
 </picture>
+</p>
 
 I study Mathematics and Computing at BITS Pilani, Goa. I'm deeply passionate about AI, mathematics, computer science, physics and computational physics. I love engineering, and I enjoy competitive programming and building things.
 
@@ -22,14 +24,14 @@ jee main   AIR 4,938 of 1.4 million candidates, 99.698 percentile               
 
 <sub>**SOLO** &nbsp;·&nbsp; JUN 2026 – PRESENT &nbsp;·&nbsp; SWIFT · APPKIT · METAL · SPARKLE · NEXT.JS</sub>
 
-A native menu-bar app that puts the tools for your Mac's screens in one place: eight free display tools, Studio for calls and presentations, and Flashbang Protection, which spares you the bright flash when you switch from a dark window to a bright one. I built it because nothing I could find did that last part.
+A native menu-bar app that puts the tools for your Mac's screens in one place: eight free display tools, Studio for calls and presentations, and Flashbang Protection, which spares you the bright flash when you switch from a dark window to a bright one. I built it because nothing I could find did that last part. &nbsp;[Write-up ↗](https://ekmartian.tech/projects/phosphor/)
 
 - First sale within 24 hours of launch, in October 2026.
 - Version 2.0 followed within weeks, shaped by what early users asked for.
 - Signed and notarised for macOS by Apple; one universal build for Apple silicon and Intel Macs.
 - A one-person product: I design it, build it and sell it.
 
-<a href="https://usephosphor.app"><img src="assets/phosphor-color-grading.png" width="520" alt="Phosphor's Color Grading panel: temperature, contrast and gamma sliders with saved presets"></a>
+<a href="https://usephosphor.app"><img src="assets/phosphor-color-grading.png" width="460" alt="Phosphor's Color Grading panel: temperature, contrast and gamma sliders with saved presets"></a>
 
 ### TurtleBot platoon &nbsp;<sub>[repository ↗](https://github.com/ekMartian/turtlebot_platoon)</sub>
 
@@ -45,9 +47,9 @@ Can a convoy of robots hold together on local sensing alone? A person drives the
 
 Three independent databases list the same businesses with no ID in common, plenty of typos, and names written in nine Indian scripts. Our pipeline matches 1.7 million businesses across them on a single laptop, with no GPU and no cloud, and finished with a score of **0.951 (F0.5)**, a measure that weighs a wrong match more heavily than a missed one. &nbsp;[Write-up ↗](https://ekmartian.tech/projects/business-entity-resolution/)
 
-### LPython &nbsp;<sub>open source</sub>
+### LPython &nbsp;<sub>[lcompilers/lpython ↗](https://github.com/lcompilers/lpython)</sub>
 
-<sub>**PULL REQUESTS, IN REVIEW** &nbsp;·&nbsp; FEB 2026 &nbsp;·&nbsp; PYTHON</sub>
+<sub>**OPEN SOURCE, PULL REQUESTS IN REVIEW** &nbsp;·&nbsp; FEB 2026 &nbsp;·&nbsp; PYTHON</sub>
 
 LPython is a compiler for type-annotated Python. Parts of its math library overflowed on large integers and gave answers that standard Python doesn't. I submitted fixes so the results match: [permutations and combinations (#2879)](https://github.com/lcompilers/lpython/pull/2879), [least common multiple and hypotenuse (#2881)](https://github.com/lcompilers/lpython/pull/2881), plus [documentation (#2878)](https://github.com/lcompilers/lpython/pull/2878). All three are open and in review.
 
@@ -62,35 +64,39 @@ LPython is a compiler for type-annotated Python. Parts of its math library overf
 
 Built test-automation tooling for coding agents: agent skills, including a test-case generation skill, and test generation that works across languages ([shared skills repository](https://github.com/sanskarkhatri-meghgen/skills)). I also reconciled 1,800 account records to unblock a production data migration.
 
-## Toolbox
+## Tools and activity
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/toolbox.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/toolbox-light.svg">
   <img alt="Languages: Swift, C++, Python, TypeScript, JavaScript, SQL. Apple platforms: AppKit, SwiftUI, Metal, Sparkle, Xcode. Machine learning: PyTorch, NumPy, LightGBM. Robotics: ROS 2, Gazebo, 2D LiDAR. Web and data: Next.js, React, SQLite, PostgreSQL." src="assets/toolbox-light.svg">
 </picture>
+</p>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/source.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/source-light.svg">
   <img alt="Languages across my own projects, by share of source code." src="assets/source-light.svg">
 </picture>
+</p>
 
-## Activity
-
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/calendar.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/calendar-light.svg">
   <img alt="GitHub contributions: a heatmap of the last 26 weeks and a bar for each of the last 12 months." src="assets/calendar-light.svg">
 </picture>
+</p>
 
-## Competitive programming
-
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/codeforces.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/codeforces-light.svg">
   <img alt="Codeforces aMartian: current rating, peak rating, problems solved and rating history." src="assets/codeforces-light.svg">
 </picture>
+</p>
 
 I compete on [Codeforces as aMartian](https://codeforces.com/profile/aMartian), in C++.
 
