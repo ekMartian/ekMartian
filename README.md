@@ -8,7 +8,7 @@
 
 I study Mathematics and Computing at BITS Pilani, Goa. I'm deeply passionate about AI, mathematics, computer science, physics and computational physics. I love engineering, and I enjoy competitive programming and building things.
 
-[Website](https://ekmartian.tech/) · [LinkedIn](https://in.linkedin.com/in/arnav-kulshreshtha) · [Phosphor](https://usephosphor.app) · [Engineering work](#selected-engineering-work) · [Technical stack](#technical-stack) · [Open-source work](#open-source) · [Development analytics](#development-analytics) · [Competitive programming](#competitive-programming)
+[Website](https://ekmartian.tech/) · [LinkedIn](https://in.linkedin.com/in/arnav-kulshreshtha) · [Phosphor](https://usephosphor.app) · [Engineering work](#selected-engineering-work) · [Technical stack](#technical-stack) · [Competitive programming](#competitive-programming)
 
 ## Selected engineering work
 
@@ -36,27 +36,15 @@ Team PrimeTime's entry: matching 1.7 million business records across three messy
 
 ### 04 · LPython
 
-Compiler runtime patches address intermediate integer overflow in permutations, combinations, least common multiples, and hypotenuse calculations.
+Submitted pull requests that fix integer overflow in an open-source Python compiler’s math library (permutations, combinations, least common multiples and hypotenuse), so it gives the same answers as standard Python. In review.
 
-**Stack** · Python, compiler runtime · [Permutations and combinations](https://github.com/lcompilers/lpython/pull/2879) · [LCM and hypotenuse](https://github.com/lcompilers/lpython/pull/2881)
+**Stack** · Python, compiler runtime · [Permutations and combinations](https://github.com/lcompilers/lpython/pull/2879) · [LCM and hypotenuse](https://github.com/lcompilers/lpython/pull/2881) · [Documentation](https://github.com/lcompilers/lpython/pull/2878) · [Write-up](https://ekmartian.tech/projects/lpython/)
 
 ### 05 · MeghGen Technologies
 
 During my software engineering internship, I contributed to developer tooling, including agent skills and cross-language test generation.
 
 **Focus** · Developer automation, testing · [Shared tooling repository](https://github.com/sanskarkhatri-meghgen/skills)
-
-## Development analytics
-
-![Source language distribution, and authorized repository inventory](assets/source.svg)
-
-The language chart measures **filtered source bytes at the default-branch tip** across a curated project cohort that includes private work. It excludes upstream forks, tutorials, coursework, and known generated and vendored paths. The inventory counts owned repositories visible to the collection credential.
-
-![Annual and monthly GitHub contributions, recent activity, and a 26-week isometric contribution terrain](assets/calendar.svg)
-
-The GitHub calendar includes anonymized private activity when shared on the profile. Calendar contributions can include eligible commits, pull requests, reviews, issues, and other GitHub events. Restricted contributions are calendar entries whose underlying details GitHub withholds. The latest monthly bar is month-to-date through the date shown.
-
-[Source and repository data](data/source.json) · [Contribution calendar data](data/calendar.json) · [Methods and coverage](ANALYTICS.md)
 
 ## Technical stack
 
@@ -80,18 +68,10 @@ May–July 2026 · Developer tooling, software automation, and testing.
 
 B.E. (Hons.) in Mathematics and Computing · 2024–2028 (expected)
 
-## Open source
-
-| LPython contribution | Upstream submission |
-| --- | --- |
-| Permutations and combinations | [Intermediate overflow patch](https://github.com/lcompilers/lpython/pull/2879) |
-| Least common multiple and hypotenuse | [Revised overflow patch](https://github.com/lcompilers/lpython/pull/2881) |
-| Documentation | [Corrections and wording improvements](https://github.com/lcompilers/lpython/pull/2878) |
-
 ## Competitive programming
 
 I primarily use **C++** for competitive programming, with a focus on algorithms and data structures. [Codeforces · aMartian](https://codeforces.com/profile/aMartian)
 
 ![Codeforces current and peak rating, distinct problems solved, and rating history](assets/codeforces.svg)
 
-Problems solved counts distinct contest problems with an accepted submission in the Codeforces API. The chart shows rating changes from rated contests.
+Full write-ups and more at **[ekmartian.tech](https://ekmartian.tech/)**.
