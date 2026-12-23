@@ -6,7 +6,10 @@ file with <picture> and prefers-color-scheme.
 from html import escape
 
 WIDTH = 840
-PAD = 28
+PAD = 28  # outer margin on all four sides
+COLUMNS = (28, 296, 564)  # one three-column grid shared by every card
+COLUMN = 248  # column width; right edges at 276, 544 and 812
+LABEL = 13  # smallest text size, so labels stay legible on a phone
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 MONO_ADVANCE = 0.6  # width of one monospace glyph, in ems
@@ -14,14 +17,14 @@ MONO_ADVANCE = 0.6  # width of one monospace glyph, in ems
 THEMES = {
     "dark": {
         "bg": "#0E0F11", "surface": "#17191C", "border": "#2A2D31", "rule": "#202226",
-        "text": "#E8E6E3", "muted": "#9A9A9A", "faint": "#6C6E72",
+        "text": "#E8E6E3", "muted": "#9A9A9A", "faint": "#8B8D91",
         "rust": "#D9653A", "blue": "#6A9BD1",
         "heat": ("#1B1D20", "#4B2A1D", "#7D3D24", "#B0512D", "#E06C3F"),
         "series": ("#D9653A", "#6A9BD1", "#C9A66B", "#7FA98B", "#A78BC6", "#5F6368"),
     },
     "light": {
         "bg": "#FFFFFF", "surface": "#F5F3F0", "border": "#D9D6D0", "rule": "#ECE9E4",
-        "text": "#17181A", "muted": "#62646A", "faint": "#8C8E93",
+        "text": "#17181A", "muted": "#62646A", "faint": "#6E7076",
         "rust": "#C2532A", "blue": "#3A6FAA",
         "heat": ("#EEEBE6", "#F4C9B3", "#E89A74", "#D26E43", "#A9471F"),
         "series": ("#C2532A", "#3A6FAA", "#A9843F", "#4F8A60", "#7F5FA8", "#9A9CA1"),
@@ -64,7 +67,7 @@ def rect(x, y, width, height, fill, radius=0, stroke=None, extra=""):
 def label(x, y, value, t, *, fill=None, anchor=None, keep_case=False):
     """Small monospaced capitals, used for every caption and axis."""
     value = str(value) if keep_case else str(value).upper()
-    return text(x, y, value, 11.5, fill or t["muted"], mono=True, anchor=anchor, spacing=1.2)
+    return text(x, y, value, LABEL, fill or t["muted"], mono=True, anchor=anchor, spacing=1)
 
 
 def stat(x, y, value, caption, t, *, accent=False):
@@ -86,11 +89,12 @@ def frame(t, title, description, height, body):
 def heading(t, value):
     """The square marker and monospaced title in the top-left corner."""
     return [rect(PAD, 25, 8, 8, t["rust"]),
-            text(PAD + 17, 33.5, value.upper(), 12.5, t["text"], mono=True, weight="600", spacing=1.6)]
+            text(PAD + 17, 33.5, value.upper(), LABEL, t["text"], mono=True, weight="600", spacing=1.4)]
 
 
-def card(t, title, meta, height, body, description, keep_case=False):
-    """A titled card with an optional note on the right."""
+def card(t, title, meta, bottom, body, description, keep_case=False):
+    """A titled card with an optional note on the right; `bottom` is the lowest baseline drawn."""
+    height = bottom + PAD + 4
     head = heading(t, title)
     if meta:
         head.append(label(WIDTH - PAD, 33.5, meta, t, anchor="end", keep_case=keep_case))

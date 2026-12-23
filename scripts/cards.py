@@ -8,19 +8,16 @@ import math
 import sys
 
 from scripts.activity import ROOT, write_atomic
-from scripts.design import PAD, THEMES, WIDTH, card, filename, frame, heading, label, mono_width, rect, text
+from scripts.design import COLUMNS, LABEL, PAD, THEMES, WIDTH, card, filename, frame, label, mono_width, rect, text
 
 ASSETS = ROOT / "assets"
 
 TOOLBOX = (
-    ("Languages", ("Swift", "C++", "Python", "TypeScript", "JavaScript", "SQL")),
     ("Apple platforms", ("AppKit", "SwiftUI", "Metal", "Sparkle", "Xcode")),
     ("Machine learning", ("PyTorch", "NumPy", "LightGBM")),
     ("Robotics", ("ROS 2", "Gazebo", "2D LiDAR")),
     ("Web and data", ("Next.js", "React", "SQLite", "PostgreSQL")),
 )
-
-INTERESTS = "AI · Mathematics · Computer science · Physics · Computational physics"
 
 
 def orbit(t, sun_x, sun_y, earth=50.0):
@@ -28,54 +25,55 @@ def orbit(t, sun_x, sun_y, earth=50.0):
     mars = round(earth * 1.524, 2)
     a = (earth + mars) / 2
     b = round(math.sqrt(earth * mars), 2)
-    ex, mx = sun_x - earth, sun_x + mars
+    ex, mx = round(sun_x - earth, 2), round(sun_x + mars, 2)
+    arrow = f"{mx - 4.5},{sun_y - 17} {mx + 4.5},{sun_y - 17} {mx},{sun_y - 9}"
     return [
         f'<circle cx="{sun_x}" cy="{sun_y}" r="{earth}" fill="none" stroke="{t["border"]}"/>',
         f'<circle cx="{sun_x}" cy="{sun_y}" r="{mars}" fill="none" stroke="{t["border"]}"/>',
-        f'<path d="M{ex} {sun_y}A{a} {b} 0 0 1 {mx} {sun_y}" fill="none" stroke="{t["rust"]}" '
+        f'<path d="M{ex} {sun_y}A{a} {b} 0 0 1 {mx} {sun_y - 17}" fill="none" stroke="{t["rust"]}" '
         f'stroke-width="1.5" stroke-dasharray="4 4"/>',
-        f'<circle cx="{sun_x}" cy="{sun_y}" r="3.5" fill="{t["text"]}"/>',
-        f'<circle cx="{ex}" cy="{sun_y}" r="5" fill="{t["blue"]}"/>',
-        f'<circle cx="{mx}" cy="{sun_y}" r="5" fill="{t["rust"]}"/>',
+        f'<polygon points="{arrow}" fill="{t["rust"]}"/>',
+        f'<circle cx="{sun_x}" cy="{sun_y}" r="6" fill="{t["text"]}"/>',
+        f'<circle cx="{ex}" cy="{sun_y}" r="4.5" fill="{t["blue"]}"/>',
+        f'<circle cx="{mx}" cy="{sun_y}" r="4.5" fill="{t["rust"]}"/>',
     ]
 
 
 def hero(t):
-    height = 250
     handle = (f'a.k.a. <tspan fill="{t["blue"]}">ek</tspan><tspan fill="{t["rust"]}">Martian</tspan>')
+    caption = f'<tspan fill="{t["blue"]}">EARTH</tspan> → <tspan fill="{t["rust"]}">MARS</tspan>'
     body = [
-        *heading(t, "Mathematics and Computing · BITS Pilani, Goa"),
+        rect(PAD, 25, 8, 8, t["rust"]),
+        text(PAD + 17, 33.5, "MATHEMATICS AND COMPUTING · BITS PILANI, GOA", LABEL, t["muted"], mono=True,
+             weight="500", spacing=1.4),
         text(PAD - 2, 112, "Arnav Kulshreshtha", 46, t["text"], weight="700", spacing=-1),
         text(PAD, 150, handle, 20, t["muted"], mono=True, italic=True, raw=True),
         text(PAD, 186, "Engineering, competitive programming and building things.", 16, t["muted"]),
-        f'<path d="M{PAD} 208.5H{WIDTH - PAD}" stroke="{t["rule"]}"/>',
-        label(PAD, 232, INTERESTS, t),
-        # Doubles as the diagram's legend: Earth in blue, Mars in rust.
-        text(WIDTH - PAD, 232, f'<tspan fill="{t["blue"]}">EARTH</tspan> → <tspan fill="{t["rust"]}">MARS</tspan>',
-             11.5, t["muted"], mono=True, anchor="end", spacing=1.2, raw=True),
-    ] + orbit(t, 702, 114)
+        # A rule that ends in the diagram's legend: Earth in blue, Mars in rust.
+        f'<path d="M{PAD} 212.5H{WIDTH - PAD - mono_width("EARTH → MARS", LABEL, 1) - 14:g}" stroke="{t["rule"]}"/>',
+        text(WIDTH - PAD, 217, caption, LABEL, t["muted"], mono=True, anchor="end", spacing=1, raw=True),
+    ] + orbit(t, round(WIDTH - PAD - 50 * 1.524, 2), 106)
     return frame(t, "Arnav Kulshreshtha (ekMartian)",
                  "Arnav Kulshreshtha, a.k.a. ekMartian. Mathematics and Computing at BITS Pilani, Goa. "
                  "Beside the name, a line drawing of the transfer orbit from Earth to Mars, to scale.",
-                 height, body)
+                 217 + PAD + 4, body)
 
 
 def toolbox(t):
     size, chip_h, gap, row_h = 13.5, 28, 8, 42
-    left = PAD + 170
     body = []
     for row, (group, items) in enumerate(TOOLBOX):
         y = 62 + row * row_h
         body.append(label(PAD, y + 18.5, group, t))
-        x = left
+        x = COLUMNS[1]
         for item in items:
-            width = mono_width(item, size) + 24
-            body += [rect(x, y, round(width, 1), chip_h, t["surface"], 3, t["border"]),
-                     text(x + 12, y + 18.5, item, size, t["text"], mono=True)]
+            width = round(mono_width(item, size) + 24, 1)
+            body += [rect(x, y, width, chip_h, t["surface"], 3, t["border"]),
+                     text(round(x + width / 2, 2), y + 18.5, item, size, t["text"], mono=True, anchor="middle")]
             x += width + gap
-    height = 62 + len(TOOLBOX) * row_h + 14
+    bottom = 62 + (len(TOOLBOX) - 1) * row_h + chip_h - 4
     description = "; ".join(f"{group}: {', '.join(items)}" for group, items in TOOLBOX) + "."
-    return card(t, "Toolbox", "What my projects are built with", height, body, description)
+    return card(t, "Toolbox", "Frameworks and tools", bottom, body, description)
 
 
 CARDS = {"hero": hero, "toolbox": toolbox}

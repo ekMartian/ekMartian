@@ -23,5 +23,5 @@ class CodeforcesTests(unittest.TestCase):
                 ET.fromstring(svg)
 
     def test_rating_axis_covers_the_whole_history(self):
-        self.assertEqual(codeforces.nice_ticks(429, 1124), [400, 600, 800, 1000, 1200])
-        self.assertEqual(codeforces.nice_ticks(1500, 1500), [1500])
+        self.assertEqual(codeforces.nice_ticks(429, 1124), [300, 500, 700, 900, 1100, 1300])
+        self.assertEqual(codeforces.nice_ticks(1500, 1500), [1400, 1500, 1600])

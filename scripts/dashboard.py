@@ -9,7 +9,7 @@ import subprocess
 import sys
 from urllib.parse import quote
 
-from scripts.design import PAD, THEMES, WIDTH, card, filename, label, rect, stat, text
+from scripts.design import COLUMN, COLUMNS, LABEL, PAD, THEMES, WIDTH, card, filename, rect, stat, text
 from scripts.activity import ROOT, dates, graphql_days, public_days, write_atomic
 from scripts.repository_inventory import EXTENSIONS, LIST, api, language_for
 
@@ -236,75 +236,22 @@ def months_label(date):
     return f"{date.day} {calendar.month_abbr[date.month]} {date.year}"
 
 
-def heat_levels(values):
-    """Four steps split at the quartiles of active days, as GitHub's own calendar does."""
-    active = sorted(v for v in values if v)
-    if not active:
-        return lambda count: 0
-    cuts = [active[max(0, len(active) * q // 4 - 1)] for q in (1, 2, 3)]
-    return lambda count: 0 if not count else 1 + sum(count > cut for cut in cuts)
-
-
 def render_calendar(data, t):
-    end, start = day(data["through"]), day(data["heatmap_start"])
+    """One row of numbers. GitHub draws the contribution graph itself, right under the README."""
+    end = day(data["through"])
     daily = data["daily"]
     year = data["years"][-1]
-    level = heat_levels(daily)
+    recent = sum(daily[-28:])
+    active = sum(1 for count in daily if count)
+    left, middle, right = COLUMNS
     body = [
-        stat(PAD, 96, f'{year["contributions"]:,}', f'contributions in {year["year"]}', t, accent=True),
-        stat(PAD + 230, 96, f"{sum(daily[-28:]):,}", "in the last 28 days", t),
-        stat(630, 96, f"{sum(1 for count in daily if count)}", "active days in 26 weeks", t),
+        stat(left, 96, f'{year["contributions"]:,}', f'contributions in {year["year"]}', t, accent=True),
+        stat(middle, 96, f"{recent:,}", "in the last 28 days", t),
+        stat(right, 96, f"{active}", "active days in the last 26 weeks", t),
     ]
-
-    # Heatmap: one column per week, Sunday at the top.
-    cell, step, top, left = 14, 18, 182, PAD + 36
-    offset = (start.weekday() + 1) % 7
-    body.append(label(PAD, 150, "Last 26 weeks", t))
-    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        body.append(text(PAD, top + row * step + 11, name, 11, t["faint"], mono=True))
-    labelled = -9
-    for index, count in enumerate(daily):
-        week, weekday = divmod(index + offset, 7)
-        date = start + dt.timedelta(days=index)
-        x, y = left + week * step, top + weekday * step
-        # Name a month above the first full week that starts in it.
-        if weekday == 0 and date.day <= 7 and week - labelled >= 3:
-            body.append(text(x, top - 9, calendar.month_abbr[date.month], 11, t["faint"], mono=True))
-            labelled = week
-        body.append(rect(x, y, cell, cell, t["heat"][level(count)], 2))
-    bottom = top + 7 * step
-    weeks = (len(daily) + offset + 6) // 7
-    right = left + weeks * step - (step - cell)
-    body.append(label(left, bottom + 18, f"{months_label(start)} – {months_label(end)}", t))
-    legend = right - 5 * step + (step - cell)
-    body.append(text(legend - 8, bottom + 18, "Less", 11, t["faint"], mono=True, anchor="end"))
-    for i, color in enumerate(t["heat"]):
-        body.append(rect(legend + i * step, bottom + 8, cell, cell, color, 2))
-    body.append(text(right + 8, bottom + 18, "More", 11, t["faint"], mono=True))
-
-    # Monthly bars for the rolling twelve months; the month in progress is drawn as an outline.
-    months = sorted(data["months"].items())[-12:]
-    peak = max(1, *(count for _, count in months))
-    x0, x1, height = 630, WIDTH - PAD, bottom - top - 22
-    slot = (x1 - x0) / len(months)
-    width = slot - 6
-    body.append(label(x0, 150, "Last 12 months", t))
-    body.append(f'<path d="M{x0} {bottom + 0.5}H{x1}" stroke="{t["border"]}"/>')
-    for i, (month, count) in enumerate(months):
-        x = x0 + i * slot + 3
-        bar = max(1, round(height * count / peak)) if count else 0
-        current = month == str(end)[:7] and end.day != calendar.monthrange(end.year, end.month)[1]
-        if bar and current:
-            body.append(rect(x + 0.5, bottom - bar + 0.5, width - 1, bar - 1, "none", 1, t["rust"]))
-        elif bar:
-            body.append(rect(x, bottom - bar, width, bar, t["rust"] if count == peak else t["heat"][3], 1))
-        if count == peak:
-            body.append(text(x + width / 2, bottom - bar - 7, f"{count:,}", 11, t["muted"], mono=True, anchor="middle"))
-        body.append(text(x + width / 2, bottom + 18, calendar.month_abbr[int(month[5:])][0], 11, t["faint"],
-                         mono=True, anchor="middle"))
-    description = (f'{year["contributions"]:,} GitHub contributions in {year["year"]}, '
-                   f"{sum(daily[-28:])} in the last 28 days, through {end}.")
-    return card(t, "GitHub activity", f"Through {months_label(end)}", bottom + 46, body, description)
+    description = (f'{year["contributions"]:,} GitHub contributions in {year["year"]}, {recent} in the last 28 days, '
+                   f"active on {active} of the last 182 days, through {end}.")
+    return card(t, "GitHub activity", f"Through {months_label(end)}", 118, body, description)
 
 
 def render_repository(data, t):
@@ -324,15 +271,14 @@ def render_repository(data, t):
         body.append(rect(round(x, 2), bar_y, max(2, round(width, 2)), 12, t["series"][i], 1))
         x += width + gap
     for i, (language, size) in enumerate(shown):
-        column, row = i % 3, i // 3
-        lx, ly = PAD + column * 270, 140 + row * 30
+        lx, ly = COLUMNS[i % 3], 140 + (i // 3) * 30
         body += [rect(lx, ly - 10, 10, 10, t["series"][i], 1),
                  text(lx + 20, ly, language, 15, t["text"]),
-                 text(lx + 240, ly, f"{100 * size / total:.1f}%", 13, t["muted"], mono=True, anchor="end")]
-    height = 140 + ((len(shown) + 2) // 3 - 1) * 30 + 34
+                 text(lx + COLUMN, ly, f"{100 * size / total:.1f}%", LABEL, t["muted"], mono=True, anchor="end")]
+    bottom = 140 + ((len(shown) + 2) // 3 - 1) * 30
     description = "Languages in my own projects: " + ", ".join(
         f"{language} {100 * size / total:.1f}%" for language, size in shown) + "."
-    return card(t, "Languages", f"Measured {months_label(day(data['as_of']))}", height, body, description)
+    return card(t, "Languages", f"Measured {months_label(day(data['as_of']))}", bottom, body, description)
 
 
 def render_all(name, data):

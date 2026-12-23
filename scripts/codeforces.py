@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 
 from scripts.activity import ROOT, write_atomic
 from scripts.dashboard import day, fields, number
-from scripts.design import PAD, THEMES, WIDTH, card, filename, label, stat, text
+from scripts.design import COLUMNS, LABEL, PAD, THEMES, WIDTH, card, filename, label, stat, text
 
 HANDLE = "aMartian"
 DATA = ROOT / "data/codeforces.json"
@@ -111,10 +111,11 @@ def collect():
 
 
 def nice_ticks(low, high):
-    step = next(s for s in (50, 100, 200, 250, 500, 1000) if (high - low) / s <= 4)
-    first = (low // step) * step
-    last = -(-high // step) * step
-    return list(range(first, last + 1, step))
+    """Round gridlines with at least 100 points of room above and below the data."""
+    low, high = (low - 100) // 100 * 100, -(-(high + 100) // 100) * 100
+    step = next(s for s in (100, 200, 250, 500, 1000) if -(-(high - low) // s) <= 5)
+    count = -(-(high - low) // step)
+    return [low + step * i for i in range(count + 1)]
 
 
 def month(timestamp):
@@ -122,16 +123,17 @@ def month(timestamp):
 
 
 def render(data, t):
+    left_col, middle_col, right_col = COLUMNS
     body = [
-        stat(PAD, 96, f"{data['rating']:,}", "current rating", t, accent=True),
-        stat(PAD + 230, 96, f"{data['max_rating']:,}", "peak rating", t),
-        stat(630, 96, f"{data['problems_solved']:,}", "problems solved", t),
-        label(PAD, 150, "Rating history", t),
+        stat(left_col, 96, f"{data['rating']}", "current rating", t, accent=True),
+        stat(middle_col, 96, f"{data['max_rating']}", "peak rating", t),
+        stat(right_col, 96, f"{data['problems_solved']:,}", "problems solved", t),
+        label(PAD, 156, "Rating history", t),
     ]
     history = data["history"]
     ticks = nice_ticks(min(row["rating"] for row in history), max(row["rating"] for row in history))
     low, high = ticks[0], ticks[-1]
-    left, right, top, bottom = PAD + 44, WIDTH - PAD - 6, 172, 290
+    left, right, top, bottom = PAD + 44, WIDTH - PAD, 180, 300
     start, end = history[0]["timestamp"], history[-1]["timestamp"]
 
     def y_of(rating):
@@ -140,10 +142,11 @@ def render(data, t):
     for tick in ticks:
         y = y_of(tick)
         body.append(f'<path d="M{left} {y}H{right}" stroke="{t["rule"] if tick != low else t["border"]}"/>')
-        body.append(text(left - 12, y + 4, tick, 11, t["faint"], mono=True, anchor="end"))
+        body.append(text(left - 10, y + 4.5, tick, LABEL, t["faint"], mono=True, anchor="end"))
     # Contests are evenly spaced: several can fall in one week, and the order is what matters.
     span = max(1, len(history) - 1)
-    points = [(round(left + 10 + (right - left - 60) * i / span, 1), y_of(row["rating"]))
+    inset = 12
+    points = [(round(left + inset + (right - left - 2 * inset) * i / span, 1), y_of(row["rating"]))
               for i, row in enumerate(history)]
     path = " ".join(f"{'M' if i == 0 else 'L'}{x} {y}" for i, (x, y) in enumerate(points))
     body.append(f'<path d="{path}" fill="none" stroke="{t["rust"]}" stroke-width="2" stroke-linejoin="round"/>')
@@ -151,14 +154,13 @@ def render(data, t):
         body.append(f'<rect x="{x - 3}" y="{y - 3}" width="6" height="6" fill="{t["bg"]}" stroke="{t["rust"]}" stroke-width="1.5"/>')
     x, y = points[-1]
     body.append(f'<rect x="{x - 4}" y="{y - 4}" width="8" height="8" fill="{t["rust"]}"/>')
-    body.append(text(x + 12, y + 4, data["rating"], 12, t["text"], mono=True, weight="600"))
-    body.append(label(points[0][0] - 4, bottom + 22, month(start), t))
+    body.append(label(points[0][0] - 4, bottom + 24, month(start), t))
     if start != end:
-        body.append(label(x + 4, bottom + 22, month(end), t, anchor="end"))
+        body.append(label(x + 4, bottom + 24, month(end), t, anchor="end"))
     description = (f"Codeforces {HANDLE}: rating {data['rating']}, peak {data['max_rating']}, "
                    f"{data['problems_solved']} problems solved, {len(history)} rated contests.")
     meta = f"{HANDLE} · {len(history)} RATED CONTESTS"
-    return card(t, "Codeforces", meta, bottom + 46, body, description, keep_case=True)
+    return card(t, "Codeforces", meta, bottom + 24, body, description, keep_case=True)
 
 
 def render_all(data):

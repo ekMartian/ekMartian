@@ -1,35 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="356" viewBox="0 0 840 356" role="img" aria-labelledby="title desc">
 <title id="title">Codeforces</title>
 <desc id="desc">Codeforces aMartian: rating 1113, peak 1124, 229 problems solved, 7 rated contests.</desc>
-<rect x="0.5" y="0.5" width="839" height="335" rx="6" fill="#FFFFFF" stroke="#D9D6D0"/>
+<rect x="0.5" y="0.5" width="839" height="355" rx="6" fill="#FFFFFF" stroke="#D9D6D0"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
 <rect x="28" y="25" width="8" height="8" fill="#C2532A"/>
-<text x="45" y="33.5" font-size="12.5" fill="#17181A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600" letter-spacing="1.6">CODEFORCES</text>
-<text x="812" y="33.5" font-size="11.5" fill="#62646A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" letter-spacing="1.2">aMartian · 7 RATED CONTESTS</text>
-<text x="28" y="96" font-size="34" fill="#C2532A" font-weight="700" letter-spacing="-0.5">1,113</text><text x="28" y="118" font-size="14" fill="#62646A">current rating</text>
-<text x="258" y="96" font-size="34" fill="#17181A" font-weight="700" letter-spacing="-0.5">1,124</text><text x="258" y="118" font-size="14" fill="#62646A">peak rating</text>
-<text x="630" y="96" font-size="34" fill="#17181A" font-weight="700" letter-spacing="-0.5">229</text><text x="630" y="118" font-size="14" fill="#62646A">problems solved</text>
-<text x="28" y="150" font-size="11.5" fill="#62646A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.2">RATING HISTORY</text>
-<path d="M72 290.0H806" stroke="#D9D6D0"/>
-<text x="60" y="294" font-size="11" fill="#8C8E93" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">400</text>
-<path d="M72 260.5H806" stroke="#ECE9E4"/>
-<text x="60" y="264.5" font-size="11" fill="#8C8E93" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">600</text>
-<path d="M72 231.0H806" stroke="#ECE9E4"/>
-<text x="60" y="235" font-size="11" fill="#8C8E93" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">800</text>
-<path d="M72 201.5H806" stroke="#ECE9E4"/>
-<text x="60" y="205.5" font-size="11" fill="#8C8E93" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">1000</text>
-<path d="M72 172.0H806" stroke="#ECE9E4"/>
-<text x="60" y="176" font-size="11" fill="#8C8E93" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">1200</text>
-<path d="M82.0 285.7 L194.3 250.0 L306.7 222.0 L419.0 203.1 L531.3 195.2 L643.7 183.2 L756.0 184.8" fill="none" stroke="#C2532A" stroke-width="2" stroke-linejoin="round"/>
-<rect x="79.0" y="282.7" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
-<rect x="191.3" y="247.0" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
-<rect x="303.7" y="219.0" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
-<rect x="416.0" y="200.1" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
-<rect x="528.3" y="192.2" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
-<rect x="640.7" y="180.2" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
-<rect x="752.0" y="180.8" width="8" height="8" fill="#C2532A"/>
-<text x="768" y="188.8" font-size="12" fill="#17181A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600">1113</text>
-<text x="78" y="312" font-size="11.5" fill="#62646A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.2">NOV 2025</text>
-<text x="760" y="312" font-size="11.5" fill="#62646A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" letter-spacing="1.2">JUL 2026</text>
+<text x="45" y="33.5" font-size="13" fill="#17181A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600" letter-spacing="1.4">CODEFORCES</text>
+<text x="812" y="33.5" font-size="13" fill="#62646A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" letter-spacing="1">aMartian · 7 RATED CONTESTS</text>
+<text x="28" y="96" font-size="34" fill="#C2532A" font-weight="700" letter-spacing="-0.5">1113</text><text x="28" y="118" font-size="14" fill="#62646A">current rating</text>
+<text x="296" y="96" font-size="34" fill="#17181A" font-weight="700" letter-spacing="-0.5">1124</text><text x="296" y="118" font-size="14" fill="#62646A">peak rating</text>
+<text x="564" y="96" font-size="34" fill="#17181A" font-weight="700" letter-spacing="-0.5">229</text><text x="564" y="118" font-size="14" fill="#62646A">problems solved</text>
+<text x="28" y="156" font-size="13" fill="#62646A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1">RATING HISTORY</text>
+<path d="M72 300.0H812" stroke="#D9D6D0"/>
+<text x="62" y="304.5" font-size="13" fill="#6E7076" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">300</text>
+<path d="M72 276.0H812" stroke="#ECE9E4"/>
+<text x="62" y="280.5" font-size="13" fill="#6E7076" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">500</text>
+<path d="M72 252.0H812" stroke="#ECE9E4"/>
+<text x="62" y="256.5" font-size="13" fill="#6E7076" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">700</text>
+<path d="M72 228.0H812" stroke="#ECE9E4"/>
+<text x="62" y="232.5" font-size="13" fill="#6E7076" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">900</text>
+<path d="M72 204.0H812" stroke="#ECE9E4"/>
+<text x="62" y="208.5" font-size="13" fill="#6E7076" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">1100</text>
+<path d="M72 180.0H812" stroke="#ECE9E4"/>
+<text x="62" y="184.5" font-size="13" fill="#6E7076" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">1300</text>
+<path d="M84.0 284.5 L203.3 255.5 L322.7 232.7 L442.0 217.3 L561.3 210.8 L680.7 201.1 L800.0 202.4" fill="none" stroke="#C2532A" stroke-width="2" stroke-linejoin="round"/>
+<rect x="81.0" y="281.5" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
+<rect x="200.3" y="252.5" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
+<rect x="319.7" y="229.7" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
+<rect x="439.0" y="214.3" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
+<rect x="558.3" y="207.8" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
+<rect x="677.7" y="198.1" width="6" height="6" fill="#FFFFFF" stroke="#C2532A" stroke-width="1.5"/>
+<rect x="796.0" y="198.4" width="8" height="8" fill="#C2532A"/>
+<text x="80" y="324" font-size="13" fill="#62646A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1">NOV 2025</text>
+<text x="804" y="324" font-size="13" fill="#62646A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" letter-spacing="1">JUL 2026</text>
 </g>
 </svg>

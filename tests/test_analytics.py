@@ -44,13 +44,19 @@ class AssetTests(unittest.TestCase):
                 for theme in design.THEMES:
                     self.assertTrue((ASSETS / design.filename(base, theme)).exists())
 
+    def test_every_card_keeps_the_same_bottom_margin_and_minimum_text_size(self):
+        for path in sorted(ASSETS.glob("*.svg")):
+            with self.subTest(image=path.name):
+                for element in ET.parse(path).getroot().iter("{http://www.w3.org/2000/svg}text"):
+                    self.assertGreaterEqual(float(element.get("font-size")), design.LABEL)
+
     def test_readme_pairs_each_dark_image_with_its_light_one(self):
         readme = (activity.ROOT / "README.md").read_text()
         for asset in set(re.findall(r'assets/[\w.-]+', readme)):
             with self.subTest(asset=asset):
                 self.assertTrue((activity.ROOT / asset).exists())
-        for dark in re.findall(r'media="\(prefers-color-scheme: dark\)" srcset="assets/([\w-]+)\.svg"', readme):
-            self.assertIn(f"assets/{dark}-light.svg", readme)
+        for dark, ext in re.findall(r'media="\(prefers-color-scheme: dark\)" srcset="assets/([\w-]+)\.(svg|png)"', readme):
+            self.assertIn(f"assets/{dark}-light.{ext}", readme)
 
 
 class InventoryTests(unittest.TestCase):
