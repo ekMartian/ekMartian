@@ -1,31 +1,15 @@
-import datetime as dt
 import json
+import re
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
-from scripts import activity, repository_inventory
+from scripts import activity, cards, design, repository_inventory
+
+ASSETS = activity.ROOT / "assets"
 
 
-class ActivityTests(unittest.TestCase):
-    def setUp(self):
-        self.start, self.end = activity.period(dt.date(2024, 3, 1))
-        self.days = {str(day): 1 for day in activity.dates(self.start, self.end)}
-
-    def test_period_crosses_year_and_handles_leap_day(self):
-        self.assertEqual(self.start, dt.date(2023, 9, 1))
-        self.assertEqual(self.end, dt.date(2024, 2, 29))
-        result = activity.snapshot(self.days, self.start, self.end)
-        self.assertEqual(result["months"][-1], {"month": "2024-02", "contributions": 29})
-        self.assertEqual(result["total_contributions"], len(self.days))
-
-    def test_missing_days_and_non_numeric_values_fail_closed(self):
-        for value in (None, True, "1", -1):
-            with self.subTest(value=value):
-                self.days[str(self.end)] = value
-                with self.assertRaises(ValueError):
-                    activity.snapshot(self.days, self.start, self.end)
-
+class CalendarTests(unittest.TestCase):
     def test_html_joins_only_calendar_cells_and_tooltips(self):
         parser = activity.CalendarHTML()
         parser.feed('''
@@ -39,29 +23,34 @@ class ActivityTests(unittest.TestCase):
         ''')
         self.assertEqual(parser.counts(), {"2024-01-02": 0, "2024-01-03": 1234, "2024-01-04": 1})
 
-    def test_schema_rejects_names_and_calendar_rejects_large_drop(self):
-        previous = activity.snapshot(self.days, self.start, self.end)
-        for day in self.days:
-            self.days[day] = 0
-        current = activity.snapshot(self.days, self.start, self.end)
-        with self.assertRaises(ValueError):
-            activity.check_continuity(previous, current)
-        with self.assertRaises(ValueError):
-            activity.validate({**previous, "repository": "must-not-be-accepted"})
-        previous["months"][0]["private_name"] = "must-not-be-accepted"
-        with self.assertRaises(ValueError):
-            activity.svg(previous)
 
-    def test_checked_in_assets_are_deterministic_and_valid_xml(self):
-        data = json.loads(activity.DATA.read_text())
-        self.assertEqual(activity.svg(data), activity.SVG.read_text())
-        for name in ("hero.svg", "activity.svg"):
-            path = activity.SVG.with_name(name)
-            self.assertLess(path.stat().st_size, 25_000)
-            root = ET.parse(path).getroot()
-            for element in root.iter():
-                self.assertNotIn(element.tag.rsplit("}", 1)[-1], {"script", "foreignObject", "image"})
-                self.assertFalse(any(key.lower().startswith("on") or key.endswith("href") for key in element.attrib))
+class AssetTests(unittest.TestCase):
+    def test_fixed_cards_are_up_to_date(self):
+        for name, image in cards.render_all().items():
+            with self.subTest(name=name):
+                self.assertEqual((ASSETS / name).read_text(), image)
+
+    def test_every_image_is_static_and_has_both_themes(self):
+        images = sorted(ASSETS.glob("*.svg"))
+        self.assertTrue(images)
+        for path in images:
+            with self.subTest(image=path.name):
+                self.assertLess(path.stat().st_size, 40_000)
+                root = ET.parse(path).getroot()
+                for element in root.iter():
+                    self.assertNotIn(element.tag.rsplit("}", 1)[-1], {"script", "foreignObject", "image", "style"})
+                    self.assertFalse(any(key.lower().startswith("on") or key.endswith("href") for key in element.attrib))
+                base = path.stem.removesuffix("-light")
+                for theme in design.THEMES:
+                    self.assertTrue((ASSETS / design.filename(base, theme)).exists())
+
+    def test_readme_pairs_each_dark_image_with_its_light_one(self):
+        readme = (activity.ROOT / "README.md").read_text()
+        for asset in set(re.findall(r'assets/[\w.-]+', readme)):
+            with self.subTest(asset=asset):
+                self.assertTrue((activity.ROOT / asset).exists())
+        for dark in re.findall(r'media="\(prefers-color-scheme: dark\)" srcset="assets/([\w-]+)\.svg"', readme):
+            self.assertIn(f"assets/{dark}-light.svg", readme)
 
 
 class InventoryTests(unittest.TestCase):

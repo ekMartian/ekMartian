@@ -14,9 +14,14 @@ class CodeforcesTests(unittest.TestCase):
             self.assertEqual(codeforces.solved_problems(), 1)
             self.assertEqual([call.kwargs["from"] for call in api.call_args_list], [1, 3])
 
-    def test_checked_in_snapshot_matches_valid_svg(self):
+    def test_checked_in_snapshot_matches_valid_svgs(self):
         data = json.loads(codeforces.DATA.read_text())
         codeforces.validate(data)
-        svg = codeforces.render(data)
-        self.assertEqual(codeforces.SVG.read_text(), svg)
-        ET.fromstring(svg)
+        for name, svg in codeforces.render_all(data).items():
+            with self.subTest(image=name):
+                self.assertEqual((codeforces.ASSETS / name).read_text(), svg)
+                ET.fromstring(svg)
+
+    def test_rating_axis_covers_the_whole_history(self):
+        self.assertEqual(codeforces.nice_ticks(429, 1124), [400, 600, 800, 1000, 1200])
+        self.assertEqual(codeforces.nice_ticks(1500, 1500), [1500])

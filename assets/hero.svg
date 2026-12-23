@@ -1,30 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="226" viewBox="0 0 660 226" role="img" aria-labelledby="title desc">
-<title id="title">Arnav Kulshreshtha</title>
-<desc id="desc">Mathematics and Computing at BITS Pilani. Software engineering, AI, mathematics and physics.</desc>
-<defs>
-  <linearGradient id="ink" x2="1" y2="1">
-    <stop stop-color="#1a273b"/><stop offset="1" stop-color="#0c1422"/>
-  </linearGradient>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-    <path d="M24 0H0V24" fill="none" stroke="#263a51"/>
-  </pattern>
-  <clipPath id="bounds"><rect x="1" y="1" width="658" height="224" rx="18"/></clipPath>
-</defs>
-<g clip-path="url(#bounds)">
-  <rect width="660" height="226" fill="url(#ink)"/>
-  <rect x="408" width="252" height="226" fill="url(#grid)" opacity=".75"/>
-  <g fill="none" stroke-width="1.5" opacity=".8">
-    <path d="M411 159Q450 69 513 76T654 123M413 174Q454 88 513 94T654 141M418 189Q461 106 514 112T654 159M429 204Q467 125 515 130T654 177" stroke="#7cebd2"/>
-    <path d="M458 217Q486 184 500 139T556 61M489 220Q512 187 525 143T581 69M520 223Q541 191 553 152T605 85M552 225Q570 197 580 163T627 100" stroke="#9ab6ff"/>
-  </g>
-  <circle cx="512" cy="112" r="4" fill="#e4aeff"/>
-</g>
-<rect x="1" y="1" width="658" height="224" rx="18" fill="none" stroke="#465873"/>
-<path d="M24 24v44" stroke="#7cebd2" stroke-width="3" stroke-linecap="round"/>
-<g font-family="system-ui, -apple-system, sans-serif">
-  <text x="39" y="51" fill="#7cebd2" font-size="15" letter-spacing="1.8" font-weight="700">ENGINEERING &amp; COMPUTATION</text>
-  <text x="38" y="110" fill="#f4f8ff" font-size="42" font-weight="750">Arnav</text>
-  <text x="38" y="157" fill="#f4f8ff" font-size="42" font-weight="750">Kulshreshtha</text>
-  <text x="39" y="193" fill="#b1c1d7" font-size="17">Mathematics &amp; Computing · BITS Pilani</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="250" viewBox="0 0 840 250" role="img" aria-labelledby="title desc">
+<title id="title">Arnav Kulshreshtha (ekMartian)</title>
+<desc id="desc">Arnav Kulshreshtha, a.k.a. ekMartian. Mathematics and Computing at BITS Pilani, Goa. Beside the name, a line drawing of the transfer orbit from Earth to Mars, to scale.</desc>
+<rect x="0.5" y="0.5" width="839" height="249" rx="6" fill="#0E0F11" stroke="#2A2D31"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect x="28" y="25" width="8" height="8" fill="#D9653A"/>
+<text x="45" y="33.5" font-size="12.5" fill="#E8E6E3" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600" letter-spacing="1.6">MATHEMATICS AND COMPUTING · BITS PILANI, GOA</text>
+<text x="26" y="112" font-size="46" fill="#E8E6E3" font-weight="700" letter-spacing="-1">Arnav Kulshreshtha</text>
+<text x="28" y="150" font-size="20" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-style="italic">a.k.a. <tspan fill="#6A9BD1">ek</tspan><tspan fill="#D9653A">Martian</tspan></text>
+<text x="28" y="186" font-size="16" fill="#9A9A9A">Engineering, competitive programming and building things.</text>
+<path d="M28 208.5H812" stroke="#202226"/>
+<text x="28" y="232" font-size="11.5" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.2">AI · MATHEMATICS · COMPUTER SCIENCE · PHYSICS · COMPUTATIONAL PHYSICS</text>
+<text x="812" y="232" font-size="11.5" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" letter-spacing="1.2"><tspan fill="#6A9BD1">EARTH</tspan> → <tspan fill="#D9653A">MARS</tspan></text>
+<circle cx="702" cy="114" r="50.0" fill="none" stroke="#2A2D31"/>
+<circle cx="702" cy="114" r="76.2" fill="none" stroke="#2A2D31"/>
+<path d="M652.0 114A63.1 61.73 0 0 1 778.2 114" fill="none" stroke="#D9653A" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="702" cy="114" r="3.5" fill="#E8E6E3"/>
+<circle cx="652.0" cy="114" r="5" fill="#6A9BD1"/>
+<circle cx="778.2" cy="114" r="5" fill="#D9653A"/>
 </g>
 </svg>

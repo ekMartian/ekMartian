@@ -3,19 +3,18 @@ import argparse
 import calendar
 from collections import Counter
 import datetime as dt
-from html import escape
 import json
 import os
 import subprocess
 import sys
 from urllib.parse import quote
 
+from scripts.design import PAD, THEMES, WIDTH, card, filename, label, rect, stat, text
 from scripts.activity import ROOT, dates, graphql_days, public_days, write_atomic
 from scripts.repository_inventory import EXTENSIONS, LIST, api, language_for
 
 LANGUAGES = set(EXTENSIONS.values())
 CATEGORIES = ("Native desktop", "Web platform", "Browser tooling")
-PALETTE = ("#7cebd2", "#9ab6ff", "#e4aeff", "#f6c780", "#84c8ff")
 ERRORS = (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError)
 
 
@@ -233,90 +232,111 @@ def validate_repository(data):
         source_bytes(row["source_bytes"])
 
 
-def label(x, y, value, size=16, color="#b1c1d7", extra=""):
-    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" {extra}>{escape(str(value))}</text>'
+def months_label(date):
+    return f"{date.day} {calendar.month_abbr[date.month]} {date.year}"
 
 
-def card(title, subtitle, height, content):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="660" height="{height}" viewBox="0 0 660 {height}" role="img" aria-labelledby="title desc">
-<title id="title">{escape(title)}</title><desc id="desc">{escape(subtitle)}</desc>
-<rect x="1" y="1" width="658" height="{height-2}" rx="18" fill="#101827" stroke="#465873"/>
-<path d="M24 22v50" stroke="#7cebd2" stroke-width="3" stroke-linecap="round"/>
-<g font-family="system-ui, -apple-system, sans-serif">
-{label(39, 43, title, 24, "#f4f8ff", 'font-weight="700"')}
-{label(39, 69, subtitle)}
-{''.join(content)}
-</g></svg>
-'''
+def heat_levels(values):
+    """Four steps split at the quartiles of active days, as GitHub's own calendar does."""
+    active = sorted(v for v in values if v)
+    if not active:
+        return lambda count: 0
+    cuts = [active[max(0, len(active) * q // 4 - 1)] for q in (1, 2, 3)]
+    return lambda count: 0 if not count else 1 + sum(count > cut for cut in cuts)
 
 
-def rect(x, y, width, height, color, radius=3):
-    return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" fill="{color}"/>'
-
-
-def render_calendar(data):
+def render_calendar(data, t):
     end, start = day(data["through"]), day(data["heatmap_start"])
-    recent = data["daily"]
-    months = list(sorted(data["months"].items()))[-12:]
-    peak = max(1, *(count for _, count in months))
-    content = []
-    for i, row in enumerate(data["years"]):
-        x = 39 + i * 180
-        suffix = "YTD" if row["year"] == end.year and (end.month, end.day) != (12, 31) else "TOTAL"
-        content += [label(x, 108, f'{row["year"]} {suffix}', 15), label(x, 145, f'{row["contributions"]:,}', 32, PALETTE[i])]
-    content += [label(399, 108, "LAST 28 DAYS", 15), label(399, 145, sum(recent[-28:]), 32, PALETTE[2]),
-                label(483, 145, f'vs {sum(recent[-56:-28])} prior', 15)]
-    content += [label(39, 183, "Monthly contributions", 18, "#f4f8ff")]
-    for i, (month, count) in enumerate(months):
-        x = 40 + i * 49
-        height = max(1, round(82 * count / peak))
-        content += [rect(x, 297-height, 34, height, PALETTE[1] if i == len(months)-1 else PALETTE[0]),
-                    label(x+17, 289-height, count, 13, "#f4f8ff", 'text-anchor="middle"'),
-                    label(x+17, 317, calendar.month_abbr[int(month[5:7])], 13, extra='text-anchor="middle"')]
-    content += [label(39, 360, "Contribution terrain", 21, "#f4f8ff"),
-                label(39, 384, "26 weeks · one tile per day · height scales with activity", 15)]
+    daily = data["daily"]
+    year = data["years"][-1]
+    level = heat_levels(daily)
+    body = [
+        stat(PAD, 96, f'{year["contributions"]:,}', f'contributions in {year["year"]}', t, accent=True),
+        stat(PAD + 230, 96, f"{sum(daily[-28:]):,}", "in the last 28 days", t),
+        stat(630, 96, f"{sum(1 for count in daily if count)}", "active days in 26 weeks", t),
+    ]
+
+    # Heatmap: one column per week, Sunday at the top.
+    cell, step, top, left = 14, 18, 182, PAD + 36
     offset = (start.weekday() + 1) % 7
-    peak_day = max(1, *recent)
-    tiles = []
-    for i, count in enumerate(recent):
-        week, weekday = divmod(i + offset, 7)
-        x, y = 132 + 17 * week - 11 * weekday, 473 + 3 * week + 6 * weekday
-        height = round(66 * (count / peak_day) ** .65) if count else 0
-        tiles.append((y, x, height))
-    # Draw rear tiles first so foreground columns occlude them.
-    for y, x, height in sorted(tiles):
-        top = y - height
-        if height:
-            content.append(f'<path d="M{x-10} {top}l9 6v{height}l-9 -6z" fill="#257768"/>')
-            content.append(f'<path d="M{x-1} {top+6}l15 -3v{height}l-15 3z" fill="#329989"/>')
-        shade = "#9cf4dd" if height else "#273b54"
-        content.append(f'<path d="M{x-10} {top}l15 -3 9 6 -15 3z" fill="{shade}"/>')
-    content += [label(39, 610, f"{start} to {end}", 15),
-                label(620, 610, f"Highest day: {max(recent)}", 15, extra='text-anchor="end"')]
-    return card("GitHub activity", f"Profile calendar · through {end} UTC", 636, content)
+    body.append(label(PAD, 150, "Last 26 weeks", t))
+    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        body.append(text(PAD, top + row * step + 11, name, 11, t["faint"], mono=True))
+    labelled = -9
+    for index, count in enumerate(daily):
+        week, weekday = divmod(index + offset, 7)
+        date = start + dt.timedelta(days=index)
+        x, y = left + week * step, top + weekday * step
+        # Name a month above the first full week that starts in it.
+        if weekday == 0 and date.day <= 7 and week - labelled >= 3:
+            body.append(text(x, top - 9, calendar.month_abbr[date.month], 11, t["faint"], mono=True))
+            labelled = week
+        body.append(rect(x, y, cell, cell, t["heat"][level(count)], 2))
+    bottom = top + 7 * step
+    weeks = (len(daily) + offset + 6) // 7
+    right = left + weeks * step - (step - cell)
+    body.append(label(left, bottom + 18, f"{months_label(start)} – {months_label(end)}", t))
+    legend = right - 5 * step + (step - cell)
+    body.append(text(legend - 8, bottom + 18, "Less", 11, t["faint"], mono=True, anchor="end"))
+    for i, color in enumerate(t["heat"]):
+        body.append(rect(legend + i * step, bottom + 8, cell, cell, color, 2))
+    body.append(text(right + 8, bottom + 18, "More", 11, t["faint"], mono=True))
+
+    # Monthly bars for the rolling twelve months; the month in progress is drawn as an outline.
+    months = sorted(data["months"].items())[-12:]
+    peak = max(1, *(count for _, count in months))
+    x0, x1, height = 630, WIDTH - PAD, bottom - top - 22
+    slot = (x1 - x0) / len(months)
+    width = slot - 6
+    body.append(label(x0, 150, "Last 12 months", t))
+    body.append(f'<path d="M{x0} {bottom + 0.5}H{x1}" stroke="{t["border"]}"/>')
+    for i, (month, count) in enumerate(months):
+        x = x0 + i * slot + 3
+        bar = max(1, round(height * count / peak)) if count else 0
+        current = month == str(end)[:7] and end.day != calendar.monthrange(end.year, end.month)[1]
+        if bar and current:
+            body.append(rect(x + 0.5, bottom - bar + 0.5, width - 1, bar - 1, "none", 1, t["rust"]))
+        elif bar:
+            body.append(rect(x, bottom - bar, width, bar, t["rust"] if count == peak else t["heat"][3], 1))
+        if count == peak:
+            body.append(text(x + width / 2, bottom - bar - 7, f"{count:,}", 11, t["muted"], mono=True, anchor="middle"))
+        body.append(text(x + width / 2, bottom + 18, calendar.month_abbr[int(month[5:])][0], 11, t["faint"],
+                         mono=True, anchor="middle"))
+    description = (f'{year["contributions"]:,} GitHub contributions in {year["year"]}, '
+                   f"{sum(daily[-28:])} in the last 28 days, through {end}.")
+    return card(t, "GitHub activity", f"Through {months_label(end)}", bottom + 46, body, description)
 
 
-def render_repository(data):
+def render_repository(data, t):
     counts = data["source_bytes"]
     total = sum(counts.values())
     ordered = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
-    content = []
-    for i, (language, size) in enumerate(ordered):
-        y = 103 + i*36
-        pct = 100*size/total
-        content += [label(39, y+13, language, 17, "#f4f8ff"), rect(194, y, 335, 14, "#26344b", 6),
-                    rect(194, y, max(1, round(335*pct/100)), 14, PALETTE[i % len(PALETTE)], 6),
-                    label(620, y+13, f"{pct:.1f}%", 17, extra='text-anchor="end"')]
-    top = 121 + len(ordered)*36
-    stats = (("PUBLIC REPOS", data["visible_public"]), ("PRIVATE REPOS", data["visible_private"]))
-    for i, (name, count) in enumerate(stats):
-        x = 39 + i*200
-        content += [label(x, top+9, name, 15), label(x, top+45, count, 32, PALETTE[i])]
-    content += [label(39, top+77, f'{data["measured_repositories"]} source repos · {data["private_measured"]} private', 15),
-                label(39, top+103, "  ·  ".join(f"{name} {data['project_categories'][name]}"
-                                               for name in CATEGORIES if name in data["project_categories"]), 15),
-                label(39, top+129, f'First monthly language sample: {data["monthly_samples"][0]["date"]}', 14)]
-    return card("Source & repositories", f"Filtered default-branch source bytes · {data['as_of']} UTC", top+154, content)
+    shown = ordered[:5]
+    rest = sum(size for _, size in ordered[5:])
+    if rest:
+        shown.append(("Other", rest))
+    body = [text(PAD, 72, "Share of the source code in my own projects, public and private.", 14, t["muted"])]
+    x, bar_y, span = PAD, 90, WIDTH - 2 * PAD
+    gap = 3
+    usable = span - gap * (len(shown) - 1)
+    for i, (_, size) in enumerate(shown):
+        width = usable * size / total
+        body.append(rect(round(x, 2), bar_y, max(2, round(width, 2)), 12, t["series"][i], 1))
+        x += width + gap
+    for i, (language, size) in enumerate(shown):
+        column, row = i % 3, i // 3
+        lx, ly = PAD + column * 270, 140 + row * 30
+        body += [rect(lx, ly - 10, 10, 10, t["series"][i], 1),
+                 text(lx + 20, ly, language, 15, t["text"]),
+                 text(lx + 240, ly, f"{100 * size / total:.1f}%", 13, t["muted"], mono=True, anchor="end")]
+    height = 140 + ((len(shown) + 2) // 3 - 1) * 30 + 34
+    description = "Languages in my own projects: " + ", ".join(
+        f"{language} {100 * size / total:.1f}%" for language, size in shown) + "."
+    return card(t, "Languages", f"Measured {months_label(day(data['as_of']))}", height, body, description)
+
+
+def render_all(name, data):
+    return {filename(name, theme): RENDERERS[name][1](data, THEMES[theme]) for theme in THEMES}
 
 
 RENDERERS = {"calendar": (validate_calendar, render_calendar), "source": (validate_repository, render_repository)}
@@ -325,13 +345,13 @@ RENDERERS = {"calendar": (validate_calendar, render_calendar), "source": (valida
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", choices=RENDERERS)
-    parser.add_argument("action", choices=("collect", "apply", "check"))
+    parser.add_argument("action", choices=("collect", "apply", "check", "render"))
     args = parser.parse_args()
-    validator, renderer = RENDERERS[args.dataset]
+    validator = RENDERERS[args.dataset][0]
     previous = read(args.dataset)
     if previous:
         validator(previous)
-    image = ROOT / "assets" / f"{args.dataset}.svg"
+    assets = ROOT / "assets"
     today = utc_today()
     if args.action == "collect":
         collector = calendar_snapshot if args.dataset == "calendar" else repository_snapshot
@@ -344,10 +364,18 @@ def main():
         expected = today - dt.timedelta(days=1) if args.dataset == "calendar" else today
         if result[cutoff] != str(expected) or previous and result[cutoff] < previous[cutoff]:
             raise ValueError("Snapshot date mismatch")
-        generated = renderer(result)
+        images = render_all(args.dataset, result)
         write_atomic(ROOT / "data" / f"{args.dataset}.json", json.dumps(result, sort_keys=True, indent=2) + "\n")
-        write_atomic(image, generated)
-    elif not previous or image.read_text() != renderer(previous):
+        for name, image in images.items():
+            write_atomic(assets / name, image)
+    elif not previous:
+        raise ValueError("No published snapshot")
+    elif args.action == "render":
+        # Redraw the images from the committed data, e.g. after a design change.
+        for name, image in render_all(args.dataset, previous).items():
+            write_atomic(assets / name, image)
+    elif any(not (assets / name).exists() or (assets / name).read_text() != image
+             for name, image in render_all(args.dataset, previous).items()):
         raise ValueError("Published files do not match")
 
 

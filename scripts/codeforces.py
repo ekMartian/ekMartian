@@ -9,11 +9,12 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from scripts.activity import ROOT, write_atomic
-from scripts.dashboard import PALETTE, card, day, fields, label, number
+from scripts.dashboard import day, fields, number
+from scripts.design import PAD, THEMES, WIDTH, card, filename, label, stat, text
 
 HANDLE = "aMartian"
 DATA = ROOT / "data/codeforces.json"
-SVG = ROOT / "assets/codeforces.svg"
+ASSETS = ROOT / "assets"
 PAGE_SIZE = 500
 
 
@@ -109,56 +110,86 @@ def collect():
     return result
 
 
-def render(data):
-    content = []
-    for index, (title, key) in enumerate((("CURRENT RATING", "rating"), ("PEAK RATING", "max_rating"),
-                                          ("PROBLEMS SOLVED", "problems_solved"))):
-        x = 39 + 200 * index
-        content += [label(x, 110, title, 15), label(x, 148, f"{data[key]:,}", 34, PALETTE[index])]
-    history = data["history"]
-    low = min(row["rating"] for row in history)
-    high = max(row["rating"] for row in history)
-    start, end = history[0]["timestamp"], history[-1]["timestamp"]
-    points = [
-        (round(90 + 527 * (row["timestamp"] - start) / max(1, end - start)),
-         round(299 - 87 * (row["rating"] - low) / max(1, high - low)))
-        for row in history
+def nice_ticks(low, high):
+    step = next(s for s in (50, 100, 200, 250, 500, 1000) if (high - low) / s <= 4)
+    first = (low // step) * step
+    last = -(-high // step) * step
+    return list(range(first, last + 1, step))
+
+
+def month(timestamp):
+    return dt.datetime.fromtimestamp(timestamp, dt.timezone.utc).strftime("%b %Y")
+
+
+def render(data, t):
+    body = [
+        stat(PAD, 96, f"{data['rating']:,}", "current rating", t, accent=True),
+        stat(PAD + 230, 96, f"{data['max_rating']:,}", "peak rating", t),
+        stat(630, 96, f"{data['problems_solved']:,}", "problems solved", t),
+        label(PAD, 150, "Rating history", t),
     ]
-    content.append(label(39, 185, "Rating history", 18, "#f4f8ff"))
-    for y, value in ((212, high), (299, low)):
-        content.append(f'<path d="M90 {y}H618" stroke="#344359" stroke-dasharray="3 5"/>')
-        if low != high or y == 299:
-            content.append(label(39, y + 4, value, 13))
-    coords = " ".join(f"{x},{y}" for x, y in points)
-    content.append(f'<polyline points="{coords}" fill="none" stroke="#7cebd2" stroke-width="3" stroke-linejoin="round"/>')
-    for x, y in points:
-        content.append(f'<circle cx="{x}" cy="{y}" r="3" fill="#9ab6ff"/>')
+    history = data["history"]
+    ticks = nice_ticks(min(row["rating"] for row in history), max(row["rating"] for row in history))
+    low, high = ticks[0], ticks[-1]
+    left, right, top, bottom = PAD + 44, WIDTH - PAD - 6, 172, 290
+    start, end = history[0]["timestamp"], history[-1]["timestamp"]
+
+    def y_of(rating):
+        return round(bottom - (bottom - top) * (rating - low) / max(1, high - low), 1)
+
+    for tick in ticks:
+        y = y_of(tick)
+        body.append(f'<path d="M{left} {y}H{right}" stroke="{t["rule"] if tick != low else t["border"]}"/>')
+        body.append(text(left - 12, y + 4, tick, 11, t["faint"], mono=True, anchor="end"))
+    # Contests are evenly spaced: several can fall in one week, and the order is what matters.
+    span = max(1, len(history) - 1)
+    points = [(round(left + 10 + (right - left - 60) * i / span, 1), y_of(row["rating"]))
+              for i, row in enumerate(history)]
+    path = " ".join(f"{'M' if i == 0 else 'L'}{x} {y}" for i, (x, y) in enumerate(points))
+    body.append(f'<path d="{path}" fill="none" stroke="{t["rust"]}" stroke-width="2" stroke-linejoin="round"/>')
+    for x, y in points[:-1]:
+        body.append(f'<rect x="{x - 3}" y="{y - 3}" width="6" height="6" fill="{t["bg"]}" stroke="{t["rust"]}" stroke-width="1.5"/>')
+    x, y = points[-1]
+    body.append(f'<rect x="{x - 4}" y="{y - 4}" width="8" height="8" fill="{t["rust"]}"/>')
+    body.append(text(x + 12, y + 4, data["rating"], 12, t["text"], mono=True, weight="600"))
+    body.append(label(points[0][0] - 4, bottom + 22, month(start), t))
     if start != end:
-        content.append(label(90, 327, dt.datetime.fromtimestamp(start, dt.timezone.utc).strftime("%b %Y"), 14))
-    content.append(label(618, 327, dt.datetime.fromtimestamp(end, dt.timezone.utc).strftime("%b %Y"),
-                         14, extra='text-anchor="end"'))
-    return card("Codeforces", f"{HANDLE} · C++ · observed {data['observed_on']} UTC", 351, content)
+        body.append(label(x + 4, bottom + 22, month(end), t, anchor="end"))
+    description = (f"Codeforces {HANDLE}: rating {data['rating']}, peak {data['max_rating']}, "
+                   f"{data['problems_solved']} problems solved, {len(history)} rated contests.")
+    meta = f"{HANDLE} · {len(history)} RATED CONTESTS"
+    return card(t, "Codeforces", meta, bottom + 46, body, description, keep_case=True)
+
+
+def render_all(data):
+    return {filename("codeforces", theme): render(data, THEMES[theme]) for theme in THEMES}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("refresh", "check"))
+    parser.add_argument("action", choices=("refresh", "check", "render"))
     args = parser.parse_args()
     previous = json.loads(DATA.read_text()) if DATA.exists() else None
     if previous:
         validate(previous)
-    if args.action == "check":
-        if previous is None or SVG.read_text() != render(previous):
-            raise ValueError("Codeforces snapshot and card differ")
+    if args.action in ("check", "render"):
+        if previous is None:
+            raise ValueError("No Codeforces snapshot")
+        for name, image in render_all(previous).items():
+            if args.action == "render":
+                write_atomic(ASSETS / name, image)
+            elif not (ASSETS / name).exists() or (ASSETS / name).read_text() != image:
+                raise ValueError("Codeforces snapshot and card differ")
         return
     snapshot = collect()
     if previous and (snapshot["observed_on"] < previous["observed_on"]
                      or snapshot["problems_solved"] < previous["problems_solved"]
                      or len(snapshot["history"]) < len(previous["history"])):
         raise ValueError("Codeforces coverage decreased")
-    generated = render(snapshot)
+    images = render_all(snapshot)
     write_atomic(DATA, json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
-    write_atomic(SVG, generated)
+    for name, image in images.items():
+        write_atomic(ASSETS / name, image)
 
 
 if __name__ == "__main__":

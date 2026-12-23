@@ -1,9 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="599" viewBox="0 0 660 599" role="img" aria-labelledby="title desc">
-<title id="title">Source &amp; repositories</title><desc id="desc">Filtered default-branch source bytes · 2026-11-09 UTC</desc>
-<rect x="1" y="1" width="658" height="597" rx="18" fill="#101827" stroke="#465873"/>
-<path d="M24 22v50" stroke="#7cebd2" stroke-width="3" stroke-linecap="round"/>
-<g font-family="system-ui, -apple-system, sans-serif">
-<text x="39" y="43" font-size="24" fill="#f4f8ff" font-weight="700">Source &amp; repositories</text>
-<text x="39" y="69" font-size="16" fill="#b1c1d7" >Filtered default-branch source bytes · 2026-11-09 UTC</text>
-<text x="39" y="116" font-size="17" fill="#f4f8ff" >Swift</text><rect x="194" y="103" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="103" width="138" height="14" rx="6" fill="#7cebd2"/><text x="620" y="116" font-size="17" fill="#b1c1d7" text-anchor="end">41.1%</text><text x="39" y="152" font-size="17" fill="#f4f8ff" >TypeScript</text><rect x="194" y="139" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="139" width="129" height="14" rx="6" fill="#9ab6ff"/><text x="620" y="152" font-size="17" fill="#b1c1d7" text-anchor="end">38.5%</text><text x="39" y="188" font-size="17" fill="#f4f8ff" >Python</text><rect x="194" y="175" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="175" width="28" height="14" rx="6" fill="#e4aeff"/><text x="620" y="188" font-size="17" fill="#b1c1d7" text-anchor="end">8.3%</text><text x="39" y="224" font-size="17" fill="#f4f8ff" >Objective-C++</text><rect x="194" y="211" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="211" width="18" height="14" rx="6" fill="#f6c780"/><text x="620" y="224" font-size="17" fill="#b1c1d7" text-anchor="end">5.4%</text><text x="39" y="260" font-size="17" fill="#f4f8ff" >C++</text><rect x="194" y="247" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="247" width="13" height="14" rx="6" fill="#84c8ff"/><text x="620" y="260" font-size="17" fill="#b1c1d7" text-anchor="end">3.8%</text><text x="39" y="296" font-size="17" fill="#f4f8ff" >SQL</text><rect x="194" y="283" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="283" width="3" height="14" rx="6" fill="#7cebd2"/><text x="620" y="296" font-size="17" fill="#b1c1d7" text-anchor="end">1.0%</text><text x="39" y="332" font-size="17" fill="#f4f8ff" >JavaScript</text><rect x="194" y="319" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="319" width="3" height="14" rx="6" fill="#9ab6ff"/><text x="620" y="332" font-size="17" fill="#b1c1d7" text-anchor="end">0.9%</text><text x="39" y="368" font-size="17" fill="#f4f8ff" >Shell</text><rect x="194" y="355" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="355" width="3" height="14" rx="6" fill="#e4aeff"/><text x="620" y="368" font-size="17" fill="#b1c1d7" text-anchor="end">0.8%</text><text x="39" y="404" font-size="17" fill="#f4f8ff" >Metal</text><rect x="194" y="391" width="335" height="14" rx="6" fill="#26344b"/><rect x="194" y="391" width="1" height="14" rx="6" fill="#f6c780"/><text x="620" y="404" font-size="17" fill="#b1c1d7" text-anchor="end">0.1%</text><text x="39" y="454" font-size="15" fill="#b1c1d7" >PUBLIC REPOS</text><text x="39" y="490" font-size="32" fill="#7cebd2" >7</text><text x="239" y="454" font-size="15" fill="#b1c1d7" >PRIVATE REPOS</text><text x="239" y="490" font-size="32" fill="#9ab6ff" >10</text><text x="39" y="522" font-size="15" fill="#b1c1d7" >5 source repos · 5 private</text><text x="39" y="548" font-size="15" fill="#b1c1d7" >Native desktop 2  ·  Web platform 1  ·  Browser tooling 1</text><text x="39" y="574" font-size="14" fill="#b1c1d7" >First monthly language sample: 2026-11-09</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="204" viewBox="0 0 840 204" role="img" aria-labelledby="title desc">
+<title id="title">Languages</title>
+<desc id="desc">Languages in my own projects: Swift 41.1%, TypeScript 38.5%, Python 8.3%, Objective-C++ 5.4%, C++ 3.8%, Other 2.8%.</desc>
+<rect x="0.5" y="0.5" width="839" height="203" rx="6" fill="#0E0F11" stroke="#2A2D31"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect x="28" y="25" width="8" height="8" fill="#D9653A"/>
+<text x="45" y="33.5" font-size="12.5" fill="#E8E6E3" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600" letter-spacing="1.6">LANGUAGES</text>
+<text x="812" y="33.5" font-size="11.5" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" letter-spacing="1.2">MEASURED 9 NOV 2026</text>
+<text x="28" y="72" font-size="14" fill="#9A9A9A">Share of the source code in my own projects, public and private.</text>
+<rect x="28" y="90" width="316.38" height="12" rx="1" fill="#D9653A"/>
+<rect x="347.38" y="90" width="296.35" height="12" rx="1" fill="#6A9BD1"/>
+<rect x="646.73" y="90" width="63.8" height="12" rx="1" fill="#C9A66B"/>
+<rect x="713.53" y="90" width="41.72" height="12" rx="1" fill="#7FA98B"/>
+<rect x="758.24" y="90" width="29.35" height="12" rx="1" fill="#A78BC6"/>
+<rect x="790.59" y="90" width="21.41" height="12" rx="1" fill="#5F6368"/>
+<rect x="28" y="130" width="10" height="10" rx="1" fill="#D9653A"/>
+<text x="48" y="140" font-size="15" fill="#E8E6E3">Swift</text>
+<text x="268" y="140" font-size="13" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">41.1%</text>
+<rect x="298" y="130" width="10" height="10" rx="1" fill="#6A9BD1"/>
+<text x="318" y="140" font-size="15" fill="#E8E6E3">TypeScript</text>
+<text x="538" y="140" font-size="13" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">38.5%</text>
+<rect x="568" y="130" width="10" height="10" rx="1" fill="#C9A66B"/>
+<text x="588" y="140" font-size="15" fill="#E8E6E3">Python</text>
+<text x="808" y="140" font-size="13" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">8.3%</text>
+<rect x="28" y="160" width="10" height="10" rx="1" fill="#7FA98B"/>
+<text x="48" y="170" font-size="15" fill="#E8E6E3">Objective-C++</text>
+<text x="268" y="170" font-size="13" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">5.4%</text>
+<rect x="298" y="160" width="10" height="10" rx="1" fill="#A78BC6"/>
+<text x="318" y="170" font-size="15" fill="#E8E6E3">C++</text>
+<text x="538" y="170" font-size="13" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">3.8%</text>
+<rect x="568" y="160" width="10" height="10" rx="1" fill="#5F6368"/>
+<text x="588" y="170" font-size="15" fill="#E8E6E3">Other</text>
+<text x="808" y="170" font-size="13" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">2.8%</text>
+</g>
+</svg>
