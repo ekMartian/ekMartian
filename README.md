@@ -8,7 +8,7 @@
 
 I study Mathematics and Computing at BITS Pilani, Goa. I'm deeply passionate about AI, mathematics, computer science, physics and computational physics. I love engineering, and I enjoy competitive programming and building things.
 
-**[ekmartian.tech](https://ekmartian.tech/)** &nbsp;·&nbsp; [LinkedIn](https://in.linkedin.com/in/arnav-kulshreshtha) &nbsp;·&nbsp; [Codeforces](https://codeforces.com/profile/aMartian)
+**[ekmartian.tech](https://ekmartian.tech/)** &nbsp;·&nbsp; [LinkedIn](https://in.linkedin.com/in/arnav-kulshreshtha) &nbsp;·&nbsp; [Codeforces](https://codeforces.com/profile/aMartian) &nbsp;·&nbsp; [Résumé (PDF)](https://ekmartian.tech/arnav-kulshreshtha-resume.pdf)
 
 ```text
 studying   B.E. Maths & Computing, BITS Pilani Goa       2024–28
