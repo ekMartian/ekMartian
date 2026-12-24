@@ -15,6 +15,7 @@ studying   B.E. Maths & Computing, BITS Pilani Goa       2024–28
 shipping   Phosphor, a Mac menu-bar app           since Oct 2026
 interned   MeghGen Technologies, SWE intern         May–Jul 2026
 up next    research on physics-informed neural nets     Jan 2027
+open to    remote software engineering internships  Jan–May 2027
 JEE Main   AIR 4,938 of 1.4 million, 99.698 percentile      2024
 ```
 
