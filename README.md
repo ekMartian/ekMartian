@@ -25,7 +25,7 @@ JEE Main   AIR 4,938 of 1.4 million, 99.698 percentile      2024
 
 <sub>**SOLO** &nbsp;·&nbsp; JUN 2026 – PRESENT &nbsp;·&nbsp; SWIFT · APPKIT · METAL · SPARKLE · NEXT.JS</sub>
 
-A native menu-bar app that puts the tools for your Mac's screens in one place: eight free display tools, Studio for calls and presentations, and Flashbang Protection, which spares you the bright flash when you switch from a dark window to a bright one. I looked for a tool that fixed that flash, found none, and built one. &nbsp;[Write-up ↗](https://ekmartian.tech/projects/phosphor/)
+A native menu-bar app that puts the tools for your Mac's screens in one place: eight free display tools, Studio for calls and presentations, and Flashbang Protection, which saves you from the bright flash when you switch from a dark window to a bright one. I looked for a tool that fixed that flash, found none, and built one. &nbsp;[Write-up ↗](https://ekmartian.tech/projects/phosphor/)
 
 - First sale within 24 hours of launch, in October 2026.
 - Version 2.0 followed within weeks, shaped by what early users asked for.
