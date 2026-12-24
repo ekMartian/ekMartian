@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="150" viewBox="0 0 840 150" role="img" aria-labelledby="title desc">
 <title id="title">GitHub activity</title>
-<desc id="desc">1,401 GitHub contributions in 2026, 325 in the last 28 days, active on 118 of the last 182 days, through 2026-12-22.</desc>
+<desc id="desc">1,465 GitHub contributions in 2026, 358 in the last 28 days, active on 119 of the last 182 days, through 2026-12-23.</desc>
 <rect x="0.5" y="0.5" width="839" height="149" rx="6" fill="#0E0F11" stroke="#2A2D31"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
 <rect x="28" y="25" width="8" height="8" fill="#D9653A"/>
 <text x="45" y="33.5" font-size="13" fill="#E8E6E3" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600" letter-spacing="1.4">GITHUB ACTIVITY</text>
-<text x="812" y="33.5" font-size="13" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" letter-spacing="1">THROUGH 22 DEC 2026</text>
-<text x="28" y="96" font-size="34" fill="#D9653A" font-weight="700" letter-spacing="-0.5">1,401</text><text x="28" y="118" font-size="14" fill="#9A9A9A">contributions in 2026</text>
-<text x="296" y="96" font-size="34" fill="#E8E6E3" font-weight="700" letter-spacing="-0.5">325</text><text x="296" y="118" font-size="14" fill="#9A9A9A">in the last 28 days</text>
-<text x="564" y="96" font-size="34" fill="#E8E6E3" font-weight="700" letter-spacing="-0.5">118</text><text x="564" y="118" font-size="14" fill="#9A9A9A">active days in the last 26 weeks</text>
+<text x="812" y="33.5" font-size="13" fill="#9A9A9A" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end" letter-spacing="1">THROUGH 23 DEC 2026</text>
+<text x="28" y="96" font-size="34" fill="#D9653A" font-weight="700" letter-spacing="-0.5">1,465</text><text x="28" y="118" font-size="14" fill="#9A9A9A">contributions in 2026</text>
+<text x="296" y="96" font-size="34" fill="#E8E6E3" font-weight="700" letter-spacing="-0.5">358</text><text x="296" y="118" font-size="14" fill="#9A9A9A">in the last 28 days</text>
+<text x="564" y="96" font-size="34" fill="#E8E6E3" font-weight="700" letter-spacing="-0.5">119</text><text x="564" y="118" font-size="14" fill="#9A9A9A">active days in the last 26 weeks</text>
 </g>
 </svg>
