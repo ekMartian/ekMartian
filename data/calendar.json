@@ -1,7 +1,6 @@
 {
   "coverage": "github-profile-calendar",
   "daily": [
-    4,
     0,
     9,
     1,
@@ -182,9 +181,10 @@
     0,
     0,
     24,
-    22
+    22,
+    4
   ],
-  "heatmap_start": "2026-06-26",
+  "heatmap_start": "2026-06-27",
   "months": {
     "2026-01": 6,
     "2026-02": 11,
@@ -197,17 +197,17 @@
     "2026-09": 320,
     "2026-10": 399,
     "2026-11": 321,
-    "2026-12": 292
+    "2026-12": 296
   },
   "schema_version": 2,
-  "through": "2026-12-24",
+  "through": "2026-12-25",
   "years": [
     {
       "contributions": 1,
       "year": 2025
     },
     {
-      "contributions": 1487,
+      "contributions": 1491,
       "year": 2026
     }
   ]
